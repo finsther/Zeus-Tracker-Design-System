@@ -1,0 +1,28 @@
+<!doctype html>
+<html data-theme="dark"><head><meta charset="utf-8"><title>Elevation</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; padding:28px; background: var(--color-background); font-family: var(--font-body); }
+  .grid { display:grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .card { background: var(--color-background-elev1); border-radius: 12px; padding: 18px; color: var(--color-fg); }
+  .lbl { font-family: var(--font-mono); font-size: 11px; color: var(--color-fg-muted); margin-bottom: 4px;}
+  .n { font-size: 14px; font-weight: 600; }
+  .d { font-size: 12px; color: var(--color-fg-muted); margin-top: 4px; }
+</style></head>
+<body>
+  <div class="grid">
+    <div class="card" style="box-shadow: none;">
+      <div class="lbl">elev-0</div><div class="n">Flat</div>
+      <div class="d">No shadow. Inline content, list cells.</div>
+    </div>
+    <div class="card" style="box-shadow: var(--shadow-card);">
+      <div class="lbl">elev-1</div><div class="n">Card</div>
+      <div class="d">0 2px 8px rgba(0,0,0,.35)</div>
+    </div>
+    <div class="card" style="box-shadow: var(--shadow-modal); background: var(--color-background-elev2);">
+      <div class="lbl">elev-2</div><div class="n">Modal / menu</div>
+      <div class="d">0 24px 48px rgba(0,0,0,.55)</div>
+    </div>
+  </div>
+</body></html>

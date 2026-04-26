@@ -1,0 +1,22 @@
+<!doctype html>
+<html data-theme="dark"><head><meta charset="utf-8"><title>Radii</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; padding:24px; background: var(--color-background); font-family: var(--font-body); }
+  .grid { display:flex; gap:14px; flex-wrap: wrap; }
+  .box { width: 84px; height: 84px; background: var(--color-background-elev1); border: 1px solid var(--color-border-strong); display:flex; align-items:flex-end; justify-content:center; padding-bottom: 6px; }
+  .name { font-family: var(--font-mono); font-size: 11px; color: var(--color-fg-muted); }
+  .caption { text-align:center; font-family: var(--font-body); font-size: 11px; color: var(--color-fg-subtle); margin-top: 6px; }
+  figure { margin:0; }
+</style></head>
+<body>
+  <div class="grid">
+    <figure><div class="box" style="border-radius:0;"><span class="name">0</span></div><div class="caption">$radius.0</div></figure>
+    <figure><div class="box" style="border-radius:4px;"><span class="name">4</span></div><div class="caption">$radius.1 · input</div></figure>
+    <figure><div class="box" style="border-radius:8px;"><span class="name">8</span></div><div class="caption">$radius.2 · button</div></figure>
+    <figure><div class="box" style="border-radius:12px;"><span class="name">12</span></div><div class="caption">$radius.3 · card</div></figure>
+    <figure><div class="box" style="border-radius:16px;"><span class="name">16</span></div><div class="caption">$radius.4 · sheet</div></figure>
+    <figure><div class="box" style="border-radius:9999px;"><span class="name">∞</span></div><div class="caption">$radius.full</div></figure>
+  </div>
+</body></html>

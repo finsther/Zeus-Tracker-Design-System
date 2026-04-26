@@ -1,0 +1,36 @@
+<!doctype html>
+<html data-theme="dark"><head><meta charset="utf-8"><title>Badges & Tags</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { margin:0; padding:24px; background: var(--color-background); font-family: var(--font-body); }
+  .row { display:flex; gap:10px; flex-wrap: wrap; margin-bottom: 14px; align-items:center; }
+  .badge { display:inline-flex; align-items:center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .b-watched   { background: var(--color-success-soft); color: var(--color-success); }
+  .b-watching  { background: var(--color-warning-soft); color: var(--color-warning); }
+  .b-saved     { background: var(--color-info-soft);    color: var(--color-info); }
+  .b-featured  { background: var(--color-accent-soft);  color: var(--color-accent); }
+  .b-new       { background: var(--color-cinema-100, rgba(229,72,77,.15)); color: var(--color-danger); }
+  .pill { display:inline-flex; align-items:center; gap:6px; padding: 4px 10px; border-radius: 8px; background: var(--color-background-elev1); border: 1px solid var(--color-border); color: var(--color-fg-muted); font-size: 12px; font-weight: 500; }
+  .rating { display:inline-flex; align-items:center; gap:6px; padding: 6px 10px; border-radius: 8px; background: var(--color-background-elev1); border:1px solid var(--color-border); color: var(--color-fg); font-family: var(--font-mono); font-size: 13px; font-weight: 600; }
+  .rating.high { color: var(--color-accent); border-color: var(--color-accent); }
+</style></head>
+<body>
+  <div class="row">
+    <span class="badge b-watched"><i data-lucide="check"></i>Vista</span>
+    <span class="badge b-watching"><i data-lucide="play"></i>Viendo · S02 E04</span>
+    <span class="badge b-saved"><i data-lucide="bookmark"></i>En lista</span>
+    <span class="badge b-featured">⚡ Destacado</span>
+    <span class="badge b-new">Nuevo</span>
+  </div>
+  <div class="row">
+    <span class="pill">Drama</span>
+    <span class="pill">Ciencia ficción</span>
+    <span class="pill">2024</span>
+    <span class="pill">2h 16m</span>
+    <span class="rating high">⚡ 9.4</span>
+    <span class="rating"><i data-lucide="star"></i> 7.8</span>
+  </div>
+  <script>lucide.createIcons({attrs:{"stroke-width":1.75, width:14, height:14}});</script>
+</body></html>

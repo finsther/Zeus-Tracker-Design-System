@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clak TV — Películas y series que debes ver en 2026</title>
+  <link rel="icon" type="image/svg+xml" href="assets/clak-mark-simple.svg">
+  <meta name="description" content="Descubre las películas y series más populares de 2026. Trending, mejores del año, reseñas reales. El diario personal de todo lo que ves. Clak — el sonido de empezar algo bueno.">
+  <link rel="stylesheet" href="colors_and_type.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--color-background); color: var(--color-fg); font-family: var(--font-body); scroll-behavior: smooth; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(11,13,18,0.78); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; color: var(--c-ink-200); text-decoration: none; white-space: nowrap; }
+    .logo svg { width: 28px; height: 28px; }
+    .logo-word { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--color-fg); }
+    .logo-word em { font-style: normal; color: var(--color-accent); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--color-fg-muted); transition: color .15s; }
+    .nav-links a:hover { color: var(--color-fg); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .nav-search {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 12px; background: var(--color-background-elev1);
+      border: 1px solid var(--color-border-strong); border-radius: 8px;
+      color: var(--color-fg-muted); font-size: 13px; cursor: pointer;
+      transition: border-color .15s;
+    }
+    .nav-search:hover { border-color: var(--color-accent); }
+    .nav-search svg { width: 14px; height: 14px; }
+    .nav-search kbd {
+      padding: 1px 5px; background: var(--color-background); border: 1px solid var(--color-border);
+      border-radius: 4px; font-family: var(--font-mono); font-size: 10px; color: var(--color-fg-subtle);
+    }
+    .nav-enter {
+      padding: 8px 14px; border-radius: 8px; border: 0;
+      background: var(--color-accent); color: var(--color-accent-contrast);
+      font-family: var(--font-body); font-size: 13px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+    }
+
+    /* Hero — compact */
+    .hero {
+      padding: 100px 24px 80px; position: relative; overflow: hidden; text-align: center;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 40%, rgba(255,210,63,0.10) 0%, transparent 60%),
+        var(--color-background);
+    }
+    .hero::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 3px);
+      opacity:.4; mix-blend-mode: overlay;
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--color-accent-soft); color: var(--color-accent);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 24px;
+    }
+    .hero-eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 8px var(--color-accent); }
+    .hero h1 {
+      font-family: var(--font-display); font-weight: 600;
+      font-size: clamp(40px, 6vw, 72px); line-height: 1; letter-spacing: -0.035em;
+      margin: 0 0 20px;
+    }
+    .hero h1 em { font-style: italic; color: var(--color-accent); font-weight: 500; }
+    .hero p { font-size: 17px; color: var(--color-fg-muted); margin: 0 0 32px; line-height: 1.5; }
+    .hero-cta { display: inline-flex; gap: 10px; }
+    .btn { padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; border: 0; font-family: var(--font-body); display: inline-flex; align-items: center; gap: 8px; transition: transform .1s; text-decoration: none; }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { background: var(--color-accent); color: var(--color-accent-contrast); }
+    .btn-secondary { background: var(--color-background-elev1); color: var(--color-fg); border: 1px solid var(--color-border-strong); }
+    .btn svg { width: 14px; height: 14px; }
+
+    /* Section shell */
+    section.mod { padding: 64px 40px; }
+    .mod-inner { max-width: 1280px; margin: 0 auto; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px; gap: 20px; }
+    .sec-head .left h2 {
+      font-family: var(--font-display); font-weight: 600;
+      font-size: clamp(28px, 3vw, 36px); letter-spacing: -0.025em; line-height: 1.1; margin: 0 0 6px;
+    }
+    .sec-head .left h2 em { font-style: italic; color: var(--color-accent); font-weight: 500; }
+    .sec-head .left .lede { font-size: 14px; color: var(--color-fg-muted); margin: 0; max-width: 560px; }
+    .sec-head a.more {
+      font-size: 13px; font-weight: 600; color: var(--color-accent); white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .sec-head a.more svg { width: 14px; height: 14px; }
+
+    /* Horizontal carousel */
+    .carousel {
+      display: grid; grid-auto-flow: column; grid-auto-columns: 180px;
+      gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding-bottom: 10px;
+      scrollbar-width: thin; scrollbar-color: var(--color-border-strong) transparent;
+    }
+    .carousel::-webkit-scrollbar { height: 6px; }
+    .carousel::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 3px; }
+    .card { scroll-snap-align: start; cursor: pointer; display: block; }
+    .card .poster {
+      aspect-ratio: 2/3; border-radius: 12px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 8px;
+      font-family: var(--font-display); font-weight: 600; font-size: 14px; line-height: 1.1;
+      letter-spacing: -0.02em; color: rgba(255,255,255,0.9);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.4);
+      transition: transform .2s ease;
+      position: relative;
+    }
+    .card:hover .poster { transform: translateY(-4px); }
+    .card .rank {
+      position: absolute; top: 8px; left: 8px;
+      width: 26px; height: 26px; border-radius: 7px;
+      background: rgba(11,13,18,0.8); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--color-accent);
+    }
+    .card .zscore {
+      position: absolute; top: 8px; right: 8px;
+      padding: 3px 7px; border-radius: 6px;
+      background: var(--color-accent); color: var(--color-accent-contrast);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; gap: 3px;
+    }
+    .card .zscore .z { font-family: var(--font-display); font-weight: 700; font-style: italic; font-size: 12px; line-height: 1; }
+    .card .meta { margin-top: 10px; }
+    .card .t { font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--color-fg); }
+    .card .sub { font-family: var(--font-mono); font-size: 11px; color: var(--color-fg-muted); margin-top: 2px; }
+
+    /* Poster gradients — rotate through */
+    .p1 { background: linear-gradient(145deg, #4c1d23, #1a0f12); }
+    .p2 { background: linear-gradient(145deg, #13324a, #0a1420); }
+    .p3 { background: linear-gradient(145deg, #4c3a1d, #1e1810); }
+    .p4 { background: linear-gradient(145deg, #2a1d4c, #100a20); }
+    .p5 { background: linear-gradient(145deg, #2e2a26, #0f0d0b); }
+    .p6 { background: linear-gradient(145deg, #3a1d4c, #150b20); }
+    .p7 { background: linear-gradient(145deg, #5a1d2a, #1a0a10); }
+    .p8 { background: linear-gradient(145deg, #1d3a4c, #0a1620); }
+    .p9 { background: linear-gradient(145deg, #4c2d1d, #180e08); }
+    .p10 { background: linear-gradient(145deg, #1d4c3a, #081810); }
+
+    /* Genre grid */
+    .genre-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .genre-card {
+      position: relative; aspect-ratio: 3/2; border-radius: 14px; overflow: hidden;
+      padding: 20px; display: flex; flex-direction: column; justify-content: flex-end;
+      cursor: pointer; transition: transform .2s;
+      border: 1px solid var(--color-border);
+    }
+    .genre-card:hover { transform: translateY(-3px); }
+    .genre-card::after {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(11,13,18,0.1) 0%, rgba(11,13,18,0.85) 100%);
+    }
+    .genre-card > * { position: relative; z-index: 2; }
+    .genre-card h3 {
+      font-family: var(--font-display); font-weight: 600;
+      font-size: 22px; letter-spacing: -0.02em; margin: 0 0 4px; color: #fff;
+    }
+    .genre-card .count { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.7); }
+
+    /* Reviews */
+    .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .review {
+      background: var(--color-background-elev1); border: 1px solid var(--color-border);
+      border-radius: 14px; padding: 24px;
+      display: grid; grid-template-columns: 80px 1fr; gap: 18px; align-items: start;
+    }
+    .review .mini-poster {
+      aspect-ratio: 2/3; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 600; font-size: 11px; color: rgba(255,255,255,0.85);
+      text-align: center; padding: 0 4px; text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    }
+    .review-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 10px; }
+    .review-head .rtitle { font-family: var(--font-display); font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+    .review-head .stars { display: flex; gap: 2px; color: var(--color-accent); }
+    .review-head .stars svg { width: 13px; height: 13px; fill: currentColor; }
+    .review-body { font-family: var(--font-display); font-style: italic; font-size: 14px; line-height: 1.5; color: var(--color-fg); margin: 0 0 10px; }
+    .review-foot { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-fg-muted); }
+    .review-foot .avatar {
+      width: 22px; height: 22px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 11px; font-weight: 700; color: var(--color-accent-contrast);
+    }
+    .ra1 { background: linear-gradient(135deg,#FFD23F,#E5484D); }
+    .ra2 { background: linear-gradient(135deg,#4C8DFF,#A78BFA); }
+    .ra3 { background: linear-gradient(135deg,#30A46C,#FFD23F); }
+    .ra4 { background: linear-gradient(135deg,#E5484D,#A78BFA); }
+
+    /* FAQ */
+    .faq-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; }
+    .faq-intro h2 { font-family: var(--font-display); font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; margin: 0 0 12px; }
+    .faq-intro h2 em { font-style: italic; color: var(--color-accent); font-weight: 500; }
+    .faq-intro p { color: var(--color-fg-muted); font-size: 15px; line-height: 1.55; }
+    .faq-list { display: flex; flex-direction: column; gap: 6px; }
+    details.faq {
+      background: var(--color-background-elev1); border: 1px solid var(--color-border);
+      border-radius: 10px; overflow: hidden;
+    }
+    details.faq[open] { border-color: var(--color-border-strong); }
+    details.faq summary {
+      list-style: none; cursor: pointer;
+      padding: 16px 20px; display: flex; justify-content: space-between; gap: 12px;
+      font-size: 15px; font-weight: 600; color: var(--color-fg);
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: '+'; font-family: var(--font-mono); font-size: 20px; color: var(--color-fg-muted); }
+    details.faq[open] summary::after { content: '−'; }
+    details.faq .answer { padding: 0 20px 18px; color: var(--color-fg-muted); font-size: 14px; line-height: 1.55; }
+
+    /* SEO link cloud — browse by year/genre */
+    .cloud {
+      background: var(--color-background-elev1);
+      border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);
+    }
+    .cloud-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+    .cloud-col h4 { font-family: var(--font-body); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-fg-muted); margin: 0 0 14px; }
+    .cloud-col a { display: block; font-size: 13px; color: var(--color-fg-muted); padding: 5px 0; transition: color .12s; }
+    .cloud-col a:hover { color: var(--color-accent); }
+
+    /* CTA band */
+    .cta-band {
+      padding: 100px 24px; text-align: center;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255,210,63,0.12) 0%, transparent 65%), var(--color-background);
+      position: relative; overflow: hidden;
+    }
+    .cta-band::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 3px);
+    }
+    .cta-inner { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
+    .cta-band h2 { font-family: var(--font-display); font-size: clamp(36px, 5vw, 56px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; margin: 0 0 16px; }
+    .cta-band h2 em { font-style: italic; color: var(--color-accent); font-weight: 500; }
+    .cta-band p { color: var(--color-fg-muted); font-size: 16px; margin: 0 0 28px; }
+
+    /* Footer */
+    footer { padding: 36px 40px; border-top: 1px solid var(--color-border); }
+    .footer-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-brand { display: flex; align-items: center; gap: 8px; color: var(--color-fg-muted); font-size: 12px; font-family: var(--font-mono); }
+    .footer-brand svg { width: 16px; height: 16px; color: var(--c-ink-400); }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a { font-size: 12px; color: var(--color-fg-muted); }
+    .footer-links a:hover { color: var(--color-fg); }
+    .footer-social { display: flex; gap: 6px; }
+    .footer-social a { width: 30px; height: 30px; border-radius: 8px; background: var(--color-background-elev1); border: 1px solid var(--color-border); color: var(--color-fg-muted); display: flex; align-items: center; justify-content: center; transition: all .15s; }
+    .footer-social a:hover { color: var(--color-accent); border-color: var(--color-accent); }
+    .footer-social svg { width: 14px; height: 14px; }
+
+    @media (max-width: 900px) {
+      .nav { padding: 14px 20px; }
+      .nav-links, .nav-search { display: none; }
+      section.mod { padding: 48px 20px; }
+      .sec-head { flex-direction: column; align-items: flex-start; }
+      .genre-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .review { grid-template-columns: 60px 1fr; gap: 14px; }
+      .faq-wrap { grid-template-columns: 1fr; gap: 24px; }
+      .cloud-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      footer { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="logo" href="home.html" aria-label="Clak TV">
+      <svg viewBox="0 0 72 72" fill="none" aria-hidden="true"><g transform="translate(36 36) rotate(-6) translate(-36 -36)"><path d="M8 64 L64 62 L62 32 L10 32 Z" fill="currentColor"/><g transform="rotate(-14 10 28)"><rect x="6" y="19" width="60" height="12" rx="1.5" fill="currentColor"/><path d="M14 19 L21 31 L27 31 L20 19 Z" fill="#FFD23F"/><path d="M30 19 L37 31 L43 31 L36 19 Z" fill="#FFD23F"/><path d="M46 19 L53 31 L59 31 L52 19 Z" fill="#FFD23F"/></g></g></svg>
+      <span class="logo-word">Clak <em>TV</em></span>
+    </a>
+    <div class="nav-links">
+      <a href="#trending">Trending</a>
+      <a href="#best">Mejores 2026</a>
+      <a href="#genres">Géneros</a>
+      <a href="#reviews">Reseñas</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-search"><i data-lucide="search"></i><span>Buscar</span><kbd>⌘K</kbd></div>
+      <a class="nav-enter" href="landing.html">Entrar</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-eyebrow"><span class="dot"></span>Actualizado abril 2026</span>
+      <h1>Lo que <em>todos están viendo</em> en 2026.</h1>
+      <p>Ranking en tiempo real basado en vistas reales — no en lo que los estudios quieren que veas.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="landing.html">Crear cuenta gratis <i data-lucide="arrow-right"></i></a>
+        <a class="btn btn-secondary" href="#trending">Ver el ranking <i data-lucide="arrow-down"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRENDING -->
+  <section class="mod" id="trending">
+    <div class="mod-inner">
+      <div class="sec-head">
+        <div class="left">
+          <h2>Trending <em>esta semana</em></h2>
+          <p class="lede">Los títulos que más gente añadió, vio y calificó en los últimos 7 días.</p>
+        </div>
+        <a class="more" href="#">Ver todo <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="carousel" id="trending-c"></div>
+    </div>
+  </section>
+
+  <!-- BEST OF 2026 -->
+  <section class="mod" id="best" style="background: var(--color-background-elev1); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+    <div class="mod-inner">
+      <div class="sec-head">
+        <div class="left">
+          <h2>Las <em>mejores</em> películas de 2026</h2>
+          <p class="lede">Top 10 según el rating Clak — el promedio honesto de miles de vistas.</p>
+        </div>
+        <a class="more" href="#">Ver top 100 <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="carousel" id="best-c"></div>
+    </div>
+  </section>
+
+  <!-- SERIES -->
+  <section class="mod">
+    <div class="mod-inner">
+      <div class="sec-head">
+        <div class="left">
+          <h2>Series que <em>no puedes perderte</em></h2>
+          <p class="lede">Las más vistas este trimestre, con seguimiento por episodio.</p>
+        </div>
+        <a class="more" href="#">Todas las series <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="carousel" id="series-c"></div>
+    </div>
+  </section>
+
+  <!-- GENRES -->
+  <section class="mod" id="genres" style="background: var(--color-background-elev1); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+    <div class="mod-inner">
+      <div class="sec-head">
+        <div class="left">
+          <h2>Explora por <em>género</em></h2>
+          <p class="lede">Encuentra qué ver según tu mood.</p>
+        </div>
+      </div>
+      <div class="genre-grid">
+        <a class="genre-card p1" href="#"><h3>Thriller</h3><span class="count">12,840 títulos</span></a>
+        <a class="genre-card p2" href="#"><h3>Ciencia ficción</h3><span class="count">8,204 títulos</span></a>
+        <a class="genre-card p6" href="#"><h3>Drama</h3><span class="count">31,552 títulos</span></a>
+        <a class="genre-card p3" href="#"><h3>Comedia</h3><span class="count">18,711 títulos</span></a>
+        <a class="genre-card p4" href="#"><h3>Terror</h3><span class="count">6,988 títulos</span></a>
+        <a class="genre-card p7" href="#"><h3>Romance</h3><span class="count">9,320 títulos</span></a>
+        <a class="genre-card p10" href="#"><h3>Documentales</h3><span class="count">4,107 títulos</span></a>
+        <a class="genre-card p8" href="#"><h3>Animación</h3><span class="count">5,621 títulos</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="mod" id="reviews">
+    <div class="mod-inner">
+      <div class="sec-head">
+        <div class="left">
+          <h2>Reseñas <em>recientes</em></h2>
+          <p class="lede">Lo que dice la comunidad después de verlo.</p>
+        </div>
+        <a class="more" href="#">Más reseñas <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="reviews-grid">
+        <article class="review">
+          <div class="mini-poster p1">Dune II</div>
+          <div>
+            <div class="review-head">
+              <span class="rtitle">Dune: Part Two</span>
+              <span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg></span>
+            </div>
+            <p class="review-body">"Villeneuve convierte arena y política en ópera. Verla en IMAX me dejó mareado — en el buen sentido."</p>
+            <div class="review-foot"><span class="avatar ra1">M</span><span>Mariana R.</span><span>·</span><span>hace 2 días</span></div>
+          </div>
+        </article>
+        <article class="review">
+          <div class="mini-poster p2">Severance</div>
+          <div>
+            <div class="review-head">
+              <span class="rtitle">Severance · T2</span>
+              <span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg></span>
+            </div>
+            <p class="review-body">"La segunda temporada es más lenta pero cada escena vale. La dirección de arte sigue siendo arte."</p>
+            <div class="review-foot"><span class="avatar ra2">D</span><span>Diego N.</span><span>·</span><span>hace 4 días</span></div>
+          </div>
+        </article>
+        <article class="review">
+          <div class="mini-poster p3">Brutalist</div>
+          <div>
+            <div class="review-head">
+              <span class="rtitle">The Brutalist</span>
+              <span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg></span>
+            </div>
+            <p class="review-body">"Tres horas y media que se sienten como un suspiro. Adrien Brody entrega la actuación de su década."</p>
+            <div class="review-foot"><span class="avatar ra3">P</span><span>Paola E.</span><span>·</span><span>hace 1 semana</span></div>
+          </div>
+        </article>
+        <article class="review">
+          <div class="mini-poster p6">Challengers</div>
+          <div>
+            <div class="review-head">
+              <span class="rtitle">Challengers</span>
+              <span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg></span>
+            </div>
+            <p class="review-body">"El soundtrack de Reznor & Ross hace que un partido de tenis se sienta como un thriller erótico. Genial."</p>
+            <div class="review-foot"><span class="avatar ra4">S</span><span>Sofía G.</span><span>·</span><span>hace 2 semanas</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="mod" style="background: var(--color-background-elev1); border-top: 1px solid var(--color-border);">
+    <div class="mod-inner">
+      <div class="faq-wrap">
+        <div class="faq-intro">
+          <h2>Preguntas <em>frecuentes</em>.</h2>
+          <p>Lo que más nos preguntan sobre cómo funciona Clak, los datos y la privacidad.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary>¿Qué es Clak TV?</summary>
+            <div class="answer">Una app para llevar el registro de las películas y series que ves: guardas lo que quieres ver, marcas lo que ya viste, calificas, y al final del año obtienes un resumen de tu actividad en pantalla.</div>
+          </details>
+          <details class="faq">
+            <summary>¿Cómo se calcula el rating Clak?</summary>
+            <div class="answer">Promedio ponderado de las calificaciones de todos los usuarios que marcaron el título como visto. No consideramos listas de "quiero ver" ni calificaciones anónimas — solo vistas reales con rating asignado.</div>
+          </details>
+          <details class="faq">
+            <summary>¿De dónde vienen los datos de películas?</summary>
+            <div class="answer">De TMDB (The Movie Database), la misma base comunitaria que usan Plex, Letterboxd y muchos otros productos de la industria.</div>
+          </details>
+          <details class="faq">
+            <summary>¿Es gratis?</summary>
+            <div class="answer">Sí. El uso personal es 100% gratis y sin anuncios. Tendremos un plan Pro opcional (~USD $3/mes) para respaldos automáticos, estadísticas avanzadas y para apoyar el proyecto.</div>
+          </details>
+          <details class="faq">
+            <summary>¿Puedo importar mi historial de Letterboxd?</summary>
+            <div class="answer">Sí. Aceptamos exportaciones CSV de Letterboxd, Trakt, IMDb y Plex. La beta incluye un asistente que reconcilia títulos automáticamente.</div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINK CLOUD (SEO) -->
+  <section class="mod cloud">
+    <div class="mod-inner">
+      <div class="sec-head"><div class="left"><h2>Explora por <em>año</em> o <em>categoría</em></h2></div></div>
+      <div class="cloud-grid">
+        <div class="cloud-col">
+          <h4>Por año</h4>
+          <a href="#">Mejores de 2026</a><a href="#">Mejores de 2025</a><a href="#">Mejores de 2024</a><a href="#">Mejores de 2023</a><a href="#">Clásicos 2000s</a><a href="#">Clásicos 90s</a>
+        </div>
+        <div class="cloud-col">
+          <h4>Por género</h4>
+          <a href="#">Mejores thrillers 2026</a><a href="#">Mejores ciencia ficción</a><a href="#">Dramas imperdibles</a><a href="#">Comedias románticas</a><a href="#">Terror de autor</a><a href="#">Documentales esenciales</a>
+        </div>
+        <div class="cloud-col">
+          <h4>Por director</h4>
+          <a href="#">Denis Villeneuve</a><a href="#">Sean Baker</a><a href="#">Coralie Fargeat</a><a href="#">Luca Guadagnino</a><a href="#">Brady Corbet</a><a href="#">Celine Song</a>
+        </div>
+        <div class="cloud-col">
+          <h4>Listas destacadas</h4>
+          <a href="#">Para ver una noche lluviosa</a><a href="#">Películas bajo 90 minutos</a><a href="#">Series para maratonear</a><a href="#">Lo mejor del A24</a><a href="#">Oscares 2026</a><a href="#">Cannes 2025</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="cta-inner">
+      <h2>Crea tu <em>diario de pantalla.</em></h2>
+      <p>Gratis, privado, y con todo lo que viste hasta hoy.</p>
+      <a class="btn btn-primary" href="landing.html">Crear cuenta gratis <i data-lucide="arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg viewBox="0 0 72 72" fill="none" aria-hidden="true"><g transform="translate(36 36) rotate(-6) translate(-36 -36)"><path d="M8 64 L64 62 L62 32 L10 32 Z" fill="currentColor"/><g transform="rotate(-14 10 28)"><rect x="6" y="19" width="60" height="12" rx="1.5" fill="currentColor"/><path d="M14 19 L21 31 L27 31 L20 19 Z" fill="#FFD23F"/><path d="M30 19 L37 31 L43 31 L36 19 Z" fill="#FFD23F"/><path d="M46 19 L53 31 L59 31 L52 19 Z" fill="#FFD23F"/></g></g></svg>
+        <span>© 2026 CLAK TV · HECHO EN MX</span>
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Ayuda</a><a href="mailto:hola@clak.tv">Contacto</a><a href="#">Estado</a>
+      </div>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-7 8 8.2 10h-6.4l-5-6.4L4.5 21H1.5l7.4-8.5L1 3h6.5l4.5 5.8L17.5 3z"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.3a5.8 5.8 0 0 1-3.6-1.7 5.8 5.8 0 0 1-1.6-3.6h-3v13.8a2.9 2.9 0 1 1-2-2.8V8.9a6 6 0 1 0 5 5.9V9.2a8.6 8.6 0 0 0 5.2 1.7z"/></svg></a>
+        <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Poster carousels — generate cards from data
+    const trending = [
+      { t: 'Dune: Part Two', y: '2026', s: '9.2', p: 'p1' },
+      { t: 'The Brutalist', y: '2026', s: '9.0', p: 'p3' },
+      { t: 'Anora', y: '2026', s: '8.7', p: 'p4' },
+      { t: 'The Substance', y: '2026', s: '8.4', p: 'p7' },
+      { t: 'Civil War', y: '2026', s: '7.9', p: 'p5' },
+      { t: 'Past Lives', y: '2026', s: '8.8', p: 'p8' },
+      { t: 'Challengers', y: '2026', s: '8.3', p: 'p6' },
+      { t: 'Kinds of Kindness', y: '2026', s: '7.6', p: 'p9' },
+      { t: 'Nosferatu', y: '2026', s: '8.1', p: 'p10' },
+    ];
+    const best = [
+      { t: 'The Brutalist', y: '3h 35m · Drama', s: '9.4', p: 'p3' },
+      { t: 'Dune: Part Two', y: '2h 46m · Sci-Fi', s: '9.2', p: 'p1' },
+      { t: 'Past Lives', y: '1h 46m · Drama', s: '9.1', p: 'p8' },
+      { t: 'Anora', y: '2h 19m · Drama', s: '9.0', p: 'p4' },
+      { t: 'The Substance', y: '2h 20m · Terror', s: '8.9', p: 'p7' },
+      { t: 'Kinds of Kindness', y: '2h 44m · Drama', s: '8.8', p: 'p9' },
+      { t: 'Civil War', y: '1h 49m · Acción', s: '8.7', p: 'p5' },
+      { t: 'Challengers', y: '2h 11m · Drama', s: '8.6', p: 'p6' },
+    ];
+    const series = [
+      { t: 'Severance', y: 'T2 · Apple TV+', s: '9.3', p: 'p2' },
+      { t: 'The Last of Us', y: 'T2 · HBO', s: '8.9', p: 'p8' },
+      { t: 'Shōgun', y: 'T1 · FX', s: '9.0', p: 'p3' },
+      { t: 'The Bear', y: 'T3 · FX', s: '8.8', p: 'p5' },
+      { t: 'Fallout', y: 'T1 · Prime', s: '8.6', p: 'p4' },
+      { t: 'True Detective', y: 'T4 · HBO', s: '8.2', p: 'p1' },
+      { t: 'Slow Horses', y: 'T4 · Apple TV+', s: '8.7', p: 'p6' },
+      { t: 'Ripley', y: 'T1 · Netflix', s: '8.5', p: 'p9' },
+    ];
+
+    function fillCarousel(id, data, withRank) {
+      const el = document.getElementById(id);
+      el.innerHTML = data.map((d, i) => `
+        <a class="card" href="#">
+          <div class="poster ${d.p}">
+            ${withRank ? `<span class="rank">${i+1}</span>` : ''}
+            <span class="zscore"><span class="z">C</span>${d.s}</span>
+            ${d.t}
+          </div>
+          <div class="meta">
+            <div class="t">${d.t}</div>
+            <div class="sub">${d.y}</div>
+          </div>
+        </a>
+      `).join('');
+    }
+    fillCarousel('trending-c', trending, false);
+    fillCarousel('best-c', best, true);
+    fillCarousel('series-c', series, false);
+
+    lucide.createIcons({ attrs: { 'stroke-width': 1.75 } });
+  </script>
+</body>
+</html>

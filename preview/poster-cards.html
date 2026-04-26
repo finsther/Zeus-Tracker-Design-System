@@ -1,0 +1,53 @@
+<!doctype html>
+<html data-theme="dark"><head><meta charset="utf-8"><title>Poster Cards</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { margin:0; padding:24px; background: var(--color-background); font-family: var(--font-body); color: var(--color-fg); }
+  .grid { display:grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+  .card { display:flex; flex-direction:column; gap:8px; cursor: pointer; }
+  .poster { position:relative; aspect-ratio: 2/3; border-radius: 12px; overflow: hidden; background: var(--color-background-strong); }
+  .ph { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family: var(--font-display); font-weight: 600; font-size: 22px; letter-spacing:-0.02em; color: rgba(255,255,255,.85); }
+  .p1 { background: linear-gradient(145deg,#4c1d23,#0b0d12); }
+  .p2 { background: linear-gradient(145deg,#1d3b4c,#0b0d12); }
+  .p3 { background: linear-gradient(145deg,#4c3a1d,#0b0d12); }
+  .p4 { background: linear-gradient(145deg,#2a1d4c,#0b0d12); }
+  .status { position:absolute; top:8px; left:8px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight:600; backdrop-filter: blur(8px); background: rgba(0,0,0,.5); color: #fff; display:inline-flex; align-items:center; gap:4px; }
+  .rating { position:absolute; bottom:8px; right:8px; background: rgba(0,0,0,.6); backdrop-filter: blur(8px); color: var(--color-accent); font-family: var(--font-mono); font-size: 12px; font-weight: 600; padding: 3px 7px; border-radius: 6px; }
+  .title { font-family: var(--font-display); font-weight: 600; font-size: 15px; letter-spacing: -0.01em; line-height: 1.2; }
+  .meta { font-size: 12px; color: var(--color-fg-muted); font-family: var(--font-mono); }
+</style></head>
+<body>
+  <div class="grid">
+    <div class="card">
+      <div class="poster p1"><div class="ph">Dune: Part Two</div>
+        <span class="status" style="color: var(--color-success);"><i data-lucide="check"></i>Vista</span>
+        <span class="rating">⚡ 9.2</span>
+      </div>
+      <div class="title">Dune: Part Two</div>
+      <div class="meta">2024 · 2h 46m</div>
+    </div>
+    <div class="card">
+      <div class="poster p2"><div class="ph">Severance</div>
+        <span class="status" style="color: var(--color-warning);"><i data-lucide="play"></i>S02 · E04</span>
+        <span class="rating">⚡ 9.4</span>
+      </div>
+      <div class="title">Severance</div>
+      <div class="meta">2022 · Apple TV+</div>
+    </div>
+    <div class="card">
+      <div class="poster p3"><div class="ph">The Brutalist</div>
+        <span class="status" style="color: var(--color-info);"><i data-lucide="bookmark"></i>En lista</span>
+      </div>
+      <div class="title">The Brutalist</div>
+      <div class="meta">2024 · 3h 35m</div>
+    </div>
+    <div class="card">
+      <div class="poster p4"><div class="ph">Anora</div></div>
+      <div class="title">Anora</div>
+      <div class="meta">2024 · 2h 19m</div>
+    </div>
+  </div>
+  <script>lucide.createIcons({attrs:{"stroke-width":2, width:12, height:12}});</script>
+</body></html>

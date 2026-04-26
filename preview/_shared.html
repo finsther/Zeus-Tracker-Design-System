@@ -1,0 +1,16 @@
+<!-- Shared styles used by every preview card. Included via a small bootstrap script. -->
+<style>
+  @import url('../colors_and_type.css');
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap');
+  :root, html, body { height: 100%; }
+  html, body { margin: 0; padding: 0; background: var(--color-background); color: var(--color-fg); }
+  body { font-family: var(--font-body); font-size: var(--fs-4); }
+  .card {
+    box-sizing: border-box;
+    padding: 24px;
+    background: var(--color-background);
+    min-height: 100%;
+  }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .col { display: flex; flex-direction: column; gap: 12px; }
+</style>

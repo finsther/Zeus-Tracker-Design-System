@@ -1,0 +1,45 @@
+<!doctype html>
+<html data-theme="dark"><head><meta charset="utf-8"><title>Inputs</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { margin:0; padding:24px; background: var(--color-background); font-family: var(--font-body); color: var(--color-fg); }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .label { font-size: 12px; font-weight: 500; color: var(--color-fg-muted); margin-bottom: 6px; }
+  .field { position:relative; display:flex; align-items:center; background: var(--color-background-elev1); border: 1px solid var(--color-border-strong); border-radius: 8px; padding: 0 12px; height: 40px; }
+  .field input { flex:1; background:transparent; border:0; outline:0; color: var(--color-fg); font: 400 14px var(--font-body); padding: 0 8px; }
+  .field input::placeholder { color: var(--color-fg-subtle); }
+  .field.focused { border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(255,210,63,.22); }
+  .field.error   { border-color: var(--color-danger); }
+  .err { color: var(--color-danger); font-size: 12px; margin-top: 6px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; background: var(--color-background-elev1); border:1px solid var(--color-border-strong); border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--color-fg); cursor: pointer; }
+  .chip.active { background: var(--color-accent-soft); border-color: var(--color-accent); color: var(--color-accent); }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top: 4px; }
+</style></head>
+<body>
+  <div class="grid">
+    <div>
+      <div class="label">Buscar</div>
+      <div class="field focused">
+        <i data-lucide="search" style="color:var(--color-fg-muted)"></i>
+        <input placeholder="Buscar películas o series…" value="Severance">
+      </div>
+    </div>
+    <div>
+      <div class="label">Correo</div>
+      <div class="field error">
+        <i data-lucide="mail" style="color:var(--color-fg-muted)"></i>
+        <input value="user@">
+      </div>
+      <div class="err">Correo inválido.</div>
+    </div>
+  </div>
+  <div class="chips" style="margin-top:16px;">
+    <span class="chip active"><i data-lucide="check"></i>Películas</span>
+    <span class="chip">Series</span>
+    <span class="chip">Documentales</span>
+    <span class="chip">Animación</span>
+  </div>
+  <script>lucide.createIcons({attrs:{"stroke-width":1.75, width:16, height:16}});</script>
+</body></html>

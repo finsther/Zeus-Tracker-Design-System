@@ -1,0 +1,35 @@
+<!doctype html>
+<html data-theme="dark"><head><meta charset="utf-8"><title>Colors — Brand</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; padding:24px; background: var(--color-background); }
+  .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; }
+  .swatch { border-radius: var(--radius-3); overflow:hidden; border:1px solid var(--color-border); }
+  .swatch .chip { aspect-ratio: 16/8; display:flex; align-items:flex-end; padding:12px; }
+  .swatch .meta { padding:10px 12px; background: var(--color-background-elev1); }
+  .name { font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--color-fg); }
+  .hex  { font-family: var(--font-mono); font-size: 11px; color: var(--color-fg-muted); margin-top:2px; }
+</style></head>
+<body>
+  <div class="grid">
+    <div class="swatch"><div class="chip" style="background:var(--c-lightning-400);"></div>
+      <div class="meta"><div class="name">Lightning 400</div><div class="hex">#FFD23F · $accent</div></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--c-lightning-300);"></div>
+      <div class="meta"><div class="name">Lightning 300</div><div class="hex">#FFDB52 · hover</div></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--c-lightning-500);"></div>
+      <div class="meta"><div class="name">Lightning 500</div><div class="hex">#E6B800 · press</div></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--c-lightning-100);"></div>
+      <div class="meta"><div class="name">Lightning 100</div><div class="hex">#FFF4C2 · soft</div></div></div>
+
+    <div class="swatch"><div class="chip" style="background:var(--c-cinema-400);"></div>
+      <div class="meta"><div class="name">Cinema 400</div><div class="hex">#E5484D · $secondary</div></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--c-cinema-300);"></div>
+      <div class="meta"><div class="name">Cinema 300</div><div class="hex">#FF6B76</div></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--c-cinema-500);"></div>
+      <div class="meta"><div class="name">Cinema 500</div><div class="hex">#C12B31</div></div></div>
+    <div class="swatch"><div class="chip" style="background:var(--c-cinema-100);"></div>
+      <div class="meta"><div class="name">Cinema 100</div><div class="hex">#FFD9DC</div></div></div>
+  </div>
+</body></html>

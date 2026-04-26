@@ -1,0 +1,33 @@
+<!doctype html>
+<html data-theme="dark"><head><meta charset="utf-8"><title>Colors — Semantic</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; padding:24px; background: var(--color-background); font-family: var(--font-body); }
+  .grid { display:grid; grid-template-columns: repeat(4,1fr); gap:12px; }
+  .card { background: var(--color-background-elev1); border:1px solid var(--color-border); border-radius: 14px; padding: 14px; }
+  .dot { width:28px; height:28px; border-radius: 8px; }
+  .name { font-size: 13px; font-weight: 600; color: var(--color-fg); margin-top:10px; }
+  .token { font-family: var(--font-mono); font-size: 11px; color: var(--color-fg-muted); margin-top:2px; }
+  .tag { display:inline-block; margin-top:10px; font-size: 11px; padding: 4px 8px; border-radius: 999px; font-weight: 600; }
+</style></head>
+<body>
+  <div class="grid">
+    <div class="card"><div class="dot" style="background:var(--color-success);"></div>
+      <div class="name">Success</div><div class="token">$success · #30A46C</div>
+      <span class="tag" style="background:var(--color-success-soft); color:var(--color-success);">Vista</span>
+    </div>
+    <div class="card"><div class="dot" style="background:var(--color-warning);"></div>
+      <div class="name">Warning</div><div class="token">$warning · #F5A524</div>
+      <span class="tag" style="background:var(--color-warning-soft); color:var(--color-warning);">En emisión</span>
+    </div>
+    <div class="card"><div class="dot" style="background:var(--color-danger);"></div>
+      <div class="name">Danger</div><div class="token">$danger · #E5484D</div>
+      <span class="tag" style="background:var(--color-danger-soft); color:var(--color-danger);">Eliminar</span>
+    </div>
+    <div class="card"><div class="dot" style="background:var(--color-info);"></div>
+      <div class="name">Info</div><div class="token">$info · #4C8DFF</div>
+      <span class="tag" style="background:var(--color-info-soft); color:var(--color-info);">Novedad</span>
+    </div>
+  </div>
+</body></html>

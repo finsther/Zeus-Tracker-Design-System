@@ -1,0 +1,399 @@
+/* ============================================================
+   Zeus Tracker — Design Tokens
+   ============================================================
+   CSS custom properties for color and typography.
+   Token names mirror Tamagui's token structure so they can be
+   used interchangeably across Web (CSS) and React Native (Tamagui).
+
+   Usage:
+     :root           → light theme (fallback)
+     [data-theme="dark"] or :root when no theme set → dark (default)
+
+   All raw color values are also exposed as primitives
+   (--c-ink-950, --c-ink-50, etc.) so you can compose new
+   semantics without editing the scale.
+   ============================================================ */
+
+/* ---------- Fonts (Google Fonts CDN) ----------
+   NOTE: Font files are not bundled locally. HTML previews should
+   also import: https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap
+   In production (React Native / Tamagui), use @tamagui/font-inter and a Fraunces variant package. */
+
+/* ============================================================
+   PRIMITIVES — raw color scales
+   ============================================================ */
+:root {
+  /* Ink — neutral warm-gray scale, used for backgrounds + text */
+  --c-ink-50:   #F7F6F3;
+  --c-ink-100:  #EDEBE5;
+  --c-ink-200:  #DCD8CE;
+  --c-ink-300:  #B9B3A4;
+  --c-ink-400:  #8A8476;
+  --c-ink-500:  #5C574C;
+  --c-ink-600:  #3A372F;
+  --c-ink-700:  #25231E;
+  --c-ink-800:  #171612;
+  --c-ink-900:  #0F0E0B;
+  --c-ink-950:  #0B0D12;  /* canonical deep backdrop */
+
+  /* Lightning — primary accent */
+  --c-lightning-50:   #FFFBEA;
+  --c-lightning-100:  #FFF4C2;
+  --c-lightning-200:  #FFE88A;
+  --c-lightning-300:  #FFDB52;
+  --c-lightning-400:  #FFD23F;  /* brand yellow */
+  --c-lightning-500:  #E6B800;
+  --c-lightning-600:  #B38900;
+  --c-lightning-700:  #7A5E00;
+
+  /* Cinema — secondary accent (red) */
+  --c-cinema-50:   #FFF1F2;
+  --c-cinema-100:  #FFD9DC;
+  --c-cinema-200:  #FFA9B1;
+  --c-cinema-300:  #FF6B76;
+  --c-cinema-400:  #E5484D;  /* brand red */
+  --c-cinema-500:  #C12B31;
+  --c-cinema-600:  #8E1F23;
+
+  /* Semantics */
+  --c-green-400:  #30A46C;
+  --c-green-500:  #208F5C;
+  --c-amber-400:  #F5A524;
+  --c-amber-500:  #D48806;
+  --c-blue-400:   #4C8DFF;
+  --c-blue-500:   #2F6BE0;
+}
+
+/* ============================================================
+   DARK THEME (default)
+   ============================================================ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surface / background */
+  --color-background:         var(--c-ink-950);
+  --color-background-strong:  var(--c-ink-900);       /* skeletons, pressed */
+  --color-background-hover:   #141620;
+  --color-background-elev1:   #14161D;                /* cards */
+  --color-background-elev2:   #1B1E27;                /* modals, menus */
+  --color-background-inverse: var(--c-ink-50);
+
+  /* Foreground / text */
+  --color-fg:                 #F2EFE7;                /* primary text */
+  --color-fg-muted:           #A7A196;                /* secondary text */
+  --color-fg-subtle:          #6E695E;                /* tertiary / captions */
+  --color-fg-disabled:        #3F3C34;
+  --color-fg-inverse:         var(--c-ink-900);
+
+  /* Borders & dividers */
+  --color-border:             rgba(255, 248, 220, 0.09);
+  --color-border-strong:      rgba(255, 248, 220, 0.16);
+  --color-border-focus:       var(--c-lightning-400);
+
+  /* Accent — primary (lightning yellow) */
+  --color-accent:             var(--c-lightning-400);
+  --color-accent-hover:       var(--c-lightning-300);
+  --color-accent-press:       var(--c-lightning-500);
+  --color-accent-contrast:    var(--c-ink-950);
+  --color-accent-soft:        rgba(255, 210, 63, 0.14);
+
+  /* Secondary — cinema red */
+  --color-secondary:          var(--c-cinema-400);
+  --color-secondary-hover:    var(--c-cinema-300);
+  --color-secondary-soft:     rgba(229, 72, 77, 0.14);
+
+  /* Semantic */
+  --color-success:            var(--c-green-400);
+  --color-success-soft:       rgba(48, 164, 108, 0.16);
+  --color-warning:            var(--c-amber-400);
+  --color-warning-soft:       rgba(245, 165, 36, 0.16);
+  --color-danger:             var(--c-cinema-400);
+  --color-danger-soft:        rgba(229, 72, 77, 0.16);
+  --color-info:               var(--c-blue-400);
+  --color-info-soft:          rgba(76, 141, 255, 0.16);
+
+  /* Overlays */
+  --color-scrim:              rgba(0, 0, 0, 0.62);
+  --color-protection-gradient: linear-gradient(
+    180deg,
+    rgba(11, 13, 18, 0)   0%,
+    rgba(11, 13, 18, 0.2) 35%,
+    rgba(11, 13, 18, 0.9) 80%,
+    rgba(11, 13, 18, 1)  100%
+  );
+
+  /* Shadows — subtle on dark */
+  --shadow-card:   0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-modal:  0 24px 48px rgba(0, 0, 0, 0.55);
+  --shadow-focus:  0 0 0 2px var(--color-background), 0 0 0 4px var(--color-accent);
+}
+
+/* ============================================================
+   LIGHT THEME
+   ============================================================ */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-background:         #FBFAF6;
+  --color-background-strong:  var(--c-ink-100);
+  --color-background-hover:   #F3F1EA;
+  --color-background-elev1:   #FFFFFF;
+  --color-background-elev2:   #FFFFFF;
+  --color-background-inverse: var(--c-ink-950);
+
+  --color-fg:                 var(--c-ink-900);
+  --color-fg-muted:           var(--c-ink-500);
+  --color-fg-subtle:          var(--c-ink-400);
+  --color-fg-disabled:        var(--c-ink-300);
+  --color-fg-inverse:         var(--c-ink-50);
+
+  --color-border:             rgba(15, 14, 11, 0.08);
+  --color-border-strong:      rgba(15, 14, 11, 0.14);
+  --color-border-focus:       var(--c-lightning-500);
+
+  --color-accent:             var(--c-lightning-500);   /* slightly deeper on light */
+  --color-accent-hover:       var(--c-lightning-400);
+  --color-accent-press:       var(--c-lightning-600);
+  --color-accent-contrast:    var(--c-ink-950);
+  --color-accent-soft:        rgba(230, 184, 0, 0.16);
+
+  --color-secondary:          var(--c-cinema-400);
+  --color-secondary-hover:    var(--c-cinema-500);
+  --color-secondary-soft:     rgba(229, 72, 77, 0.10);
+
+  --color-success:            var(--c-green-500);
+  --color-success-soft:       rgba(32, 143, 92, 0.12);
+  --color-warning:            var(--c-amber-500);
+  --color-warning-soft:       rgba(212, 136, 6, 0.12);
+  --color-danger:             var(--c-cinema-500);
+  --color-danger-soft:        rgba(193, 43, 49, 0.10);
+  --color-info:               var(--c-blue-500);
+  --color-info-soft:          rgba(47, 107, 224, 0.12);
+
+  --color-scrim:              rgba(15, 14, 11, 0.50);
+  --color-protection-gradient: linear-gradient(
+    180deg,
+    rgba(251, 250, 246, 0)   0%,
+    rgba(251, 250, 246, 0.2) 35%,
+    rgba(251, 250, 246, 0.9) 80%,
+    rgba(251, 250, 246, 1)  100%
+  );
+
+  --shadow-card:   0 1px 2px rgba(15, 14, 11, 0.04), 0 4px 12px rgba(15, 14, 11, 0.06);
+  --shadow-modal:  0 24px 48px rgba(15, 14, 11, 0.18);
+  --shadow-focus:  0 0 0 2px var(--color-background), 0 0 0 4px var(--color-accent);
+}
+
+/* ============================================================
+   SPACING & SIZING (Tamagui-mirrored)
+   ============================================================ */
+:root {
+  --space-0:    0px;
+  --space-1:    4px;
+  --space-2:    8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  56px;
+  --space-16:  72px;
+  --space-20:  96px;
+
+  /* Aliases Tamagui uses: $size is same as $space for most props */
+  --size-xs:   var(--space-2);
+  --size-sm:   var(--space-3);
+  --size-md:   var(--space-4);
+  --size-lg:   var(--space-6);
+  --size-xl:   var(--space-8);
+
+  /* Radii */
+  --radius-0:      0px;
+  --radius-1:      4px;
+  --radius-2:      8px;
+  --radius-3:     12px;
+  --radius-4:     16px;
+  --radius-5:     20px;
+  --radius-full: 9999px;
+
+  /* Z-indexes */
+  --z-base:       0;
+  --z-raised:     10;
+  --z-sticky:     100;
+  --z-drawer:     900;
+  --z-modal:     1000;
+  --z-toast:     2000;
+}
+
+/* ============================================================
+   TYPOGRAPHY — base tokens
+   ============================================================ */
+:root {
+  /* Families */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Weights — per family */
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold: 600;
+  --fw-bold:    700;
+  --fw-black:   900;
+
+  /* Sizes (Tamagui-style scale) */
+  --fs-1:  11px;
+  --fs-2:  12px;
+  --fs-3:  14px;
+  --fs-4:  16px;   /* body */
+  --fs-5:  18px;
+  --fs-6:  20px;
+  --fs-7:  24px;
+  --fs-8:  28px;
+  --fs-9:  34px;
+  --fs-10: 42px;
+  --fs-11: 56px;
+  --fs-12: 72px;
+
+  /* Line heights */
+  --lh-tight: 1.12;
+  --lh-snug:  1.28;
+  --lh-body:  1.5;
+  --lh-loose: 1.7;
+
+  /* Tracking */
+  --tr-tight:  -0.02em;
+  --tr-normal:   0em;
+  --tr-wide:   0.02em;
+  --tr-caps:   0.08em;
+}
+
+/* ============================================================
+   SEMANTIC TYPOGRAPHY (h1, h2, p, code...)
+   ============================================================ */
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-4);
+  line-height: var(--lh-body);
+  color: var(--color-fg);
+  background: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-11);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tr-tight);
+  color: var(--color-fg);
+  margin: 0;
+}
+
+h2, .h2 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-9);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tr-tight);
+  color: var(--color-fg);
+  margin: 0;
+}
+
+h3, .h3 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-7);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tr-tight);
+  color: var(--color-fg);
+  margin: 0;
+}
+
+h4, .h4 {
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-6);
+  line-height: var(--lh-snug);
+  color: var(--color-fg);
+  margin: 0;
+}
+
+p, .body {
+  font-family: var(--font-body);
+  font-size: var(--fs-4);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  color: var(--color-fg);
+  margin: 0;
+}
+
+.body-sm, small {
+  font-family: var(--font-body);
+  font-size: var(--fs-3);
+  line-height: var(--lh-body);
+  color: var(--color-fg-muted);
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: var(--fs-3);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tr-normal);
+  color: var(--color-fg);
+}
+
+.caption {
+  font-family: var(--font-body);
+  font-size: var(--fs-2);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-body);
+  color: var(--color-fg-muted);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-2);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+  color: var(--color-fg-muted);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-12);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tr-tight);
+  color: var(--color-fg);
+}
+
+.display-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-12);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tr-tight);
+  color: var(--color-fg);
+}
+
+code, .mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-3);
+  font-weight: var(--fw-medium);
+  color: var(--color-fg);
+}
+
+.episode-code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-wide);
+  color: var(--color-fg-muted);
+  text-transform: uppercase;
+}

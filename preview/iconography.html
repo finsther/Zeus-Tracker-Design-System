@@ -1,0 +1,38 @@
+<!doctype html>
+<html data-theme="dark"><head><meta charset="utf-8"><title>Iconography</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { margin:0; padding:24px; background: var(--color-background); font-family: var(--font-body); color: var(--color-fg); }
+  .grid { display:grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
+  .cell { display:flex; flex-direction:column; align-items:center; gap: 6px; padding: 10px 6px; background: var(--color-background-elev1); border-radius: 10px; border: 1px solid var(--color-border); }
+  .cell i { color: var(--color-fg); }
+  .cell .name { font-family: var(--font-mono); font-size: 10px; color: var(--color-fg-muted); }
+  .hdr { font-size: 12px; color: var(--color-fg-muted); margin-bottom: 10px; font-weight: 500; }
+</style></head>
+<body>
+  <div class="hdr">Lucide · 24 / 1.75 stroke · inherits currentColor</div>
+  <div class="grid">
+    <div class="cell"><i data-lucide="home"></i><div class="name">home</div></div>
+    <div class="cell"><i data-lucide="search"></i><div class="name">search</div></div>
+    <div class="cell"><i data-lucide="bookmark"></i><div class="name">bookmark</div></div>
+    <div class="cell"><i data-lucide="check"></i><div class="name">check</div></div>
+    <div class="cell"><i data-lucide="play-circle"></i><div class="name">play-circle</div></div>
+    <div class="cell"><i data-lucide="star"></i><div class="name">star</div></div>
+    <div class="cell"><i data-lucide="heart"></i><div class="name">heart</div></div>
+    <div class="cell"><i data-lucide="user-round"></i><div class="name">user-round</div></div>
+    <div class="cell"><i data-lucide="bar-chart-3"></i><div class="name">bar-chart-3</div></div>
+    <div class="cell"><i data-lucide="sliders-horizontal"></i><div class="name">filter</div></div>
+    <div class="cell"><i data-lucide="tv"></i><div class="name">tv</div></div>
+    <div class="cell"><i data-lucide="film"></i><div class="name">film</div></div>
+    <div class="cell"><i data-lucide="clock"></i><div class="name">clock</div></div>
+    <div class="cell"><i data-lucide="calendar"></i><div class="name">calendar</div></div>
+    <div class="cell"><i data-lucide="bell"></i><div class="name">bell</div></div>
+    <div class="cell" style="color: var(--color-accent);">
+      <svg width="24" height="24" viewBox="0 0 64 64"><path d="M37.5 4 L14 36 L28 36 L24.5 60 L50 26 L36 26 L37.5 4 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <div class="name">zeus-bolt ⚡</div>
+    </div>
+  </div>
+  <script>lucide.createIcons({attrs:{"stroke-width":1.75, width:24, height:24}});</script>
+</body></html>
